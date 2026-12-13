@@ -1,1008 +1,170 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SocialEyes Optical BX | Patient Receivables</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SocialEyes Optical BX | Receivables Management</title>
 <style>
-:root {
-  --navy: #142b45;
-  --navy-light: #203d5b;
-  --blue: #5c7f9f;
-  --background: #f4f5f6;
-  --white: #ffffff;
-  --text: #26374a;
-  --muted: #788594;
-  --border: #e1e5e9;
-  --red: #a34c4c;
-  --gold: #a17b42;
-  --green: #527963;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-header {
-  background: var(--navy);
-  color: white;
-  padding: 30px 5%;
-}
-
-.header-content {
-  max-width: 1450px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.brand {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  letter-spacing: -1px;
-}
-
-.brand small {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin-top: 6px;
-}
-
-.header-title {
-  text-align: right;
-}
-
-.header-title h1 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: 30px;
-  margin: 0;
-}
-
-.header-title p {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #c2d0dd;
-  margin-top: 9px;
-}
-
-main {
-  max-width: 1450px;
-  margin: auto;
-  padding: 28px;
-}
-
-.section-label {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.metric {
-  background: white;
-  border: 1px solid var(--border);
-  padding: 20px;
-  border-radius: 8px;
-}
-
-.metric-title {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--muted);
-}
-
-.metric-value {
-  font-family: Georgia, serif;
-  font-size: 32px;
-  color: var(--navy);
-  margin: 10px 0;
-}
-
-.metric-description {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.panel {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  margin-bottom: 22px;
-  overflow: hidden;
-}
-
-.panel-header {
-  padding: 17px 20px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.panel-header h2 {
-  font-size: 15px;
-  margin: 0;
-  color: var(--navy);
-}
-
-.panel-header p {
-  font-size: 11px;
-  color: var(--muted);
-  margin: 6px 0 0;
-}
-
-.panel-body {
-  padding: 20px;
-}
-
-.aging-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.aging-card {
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 15px;
-  background: #fafbfc;
-}
-
-.aging-card .label {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.aging-card .amount {
-  font-size: 22px;
-  font-weight: bold;
-  margin: 9px 0;
-  color: var(--navy);
-}
-
-.aging-card .count {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 15px;
-}
-
-label {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 7px;
-}
-
-input, select {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: white;
-  color: var(--text);
-  font-size: 12px;
-}
-
-input:focus, select:focus {
-  outline: 1px solid var(--blue);
-  border-color: var(--blue);
-}
-
-button {
-  border: none;
-  cursor: pointer;
-  border-radius: 5px;
-  padding: 10px 14px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.primary-button {
-  background: var(--navy);
-  color: white;
-}
-
-.primary-button:hover {
-  background: var(--navy-light);
-}
-
-.secondary-button {
-  background: #edf1f4;
-  color: var(--navy);
-}
-
-.danger-button {
-  background: #f8eeee;
-  color: var(--red);
-}
-
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.toolbar-left, .toolbar-right {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.search-box {
-  min-width: 220px;
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 950px;
-}
-
-thead {
-  background: #f4f6f8;
-}
-
-th {
-  font-size: 10px;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  text-align: left;
-  color: #687889;
-  padding: 13px 12px;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-
-td {
-  font-size: 12px;
-  padding: 13px 12px;
-  border-bottom: 1px solid #edf0f2;
-  white-space: nowrap;
-}
-
-tbody tr:hover {
-  background: #fafbfd;
-}
-
-.patient-name {
-  font-weight: bold;
-  color: var(--navy);
-}
-
-.balance {
-  font-weight: bold;
-}
-
-.age-badge {
-  padding: 5px 8px;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.age-recent {
-  background: #edf3ef;
-  color: var(--green);
-}
-
-.age-medium {
-  background: #f6f0e5;
-  color: var(--gold);
-}
-
-.age-old {
-  background: #f8eaea;
-  color: var(--red);
-}
-
-.status-select {
-  min-width: 140px;
-}
-
-.row-delete {
-  padding: 6px 9px;
-  font-size: 10px;
-}
-
-.empty-state {
-  padding: 35px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.footer {
-  color: var(--muted);
-  font-size: 10px;
-  padding: 15px 0;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-@media (max-width: 900px) {
-  .metrics {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .aging-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .form-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  main {
-    padding: 14px;
-  }
-
-  .header-title {
-    text-align: left;
-  }
-
-  .metrics,
-  .aging-grid,
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media print {
-  body {
-    background: white;
-  }
-
-  header {
-    padding: 20px;
-  }
-
-  main {
-    padding: 10px;
-  }
-
-  .no-print,
-  .row-delete {
-    display: none !important;
-  }
-
-  .panel {
-    break-inside: avoid;
-  }
-}
+:root{--navy:#142b45;--blue:#547a9b;--paper:#f5f4f0;--ink:#233448;--muted:#748293;--line:#e0e5e9;--white:#fff;--red:#a44e4e;--amber:#9b7540;--green:#537762}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:26px 4%}.head{max-width:1500px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font:30px Georgia,serif;letter-spacing:-.5px}.brand small{display:block;font:10px Arial;letter-spacing:4px;margin-top:6px;color:#c5d2de}
+h1{font:normal 28px Georgia,serif;margin:0}.subtitle{font-size:10px;letter-spacing:1.8px;color:#c5d2de;margin-top:8px}
+main{max-width:1500px;margin:auto;padding:26px 24px}.eyebrow{font-size:10px;font-weight:bold;letter-spacing:1.6px;color:var(--muted);margin:0 0 12px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:8px}.metric{padding:18px}.metric label{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.metric strong{display:block;font:32px Georgia,serif;color:var(--navy);margin:10px 0 6px}.metric small{color:var(--muted);font-size:11px}
+.panel{margin-bottom:18px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel-head h2{margin:0;font-size:15px;color:var(--navy)}.panel-head p{margin:5px 0 0;color:var(--muted);font-size:11px}.panel-body{padding:18px}
+.aging{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.aging-card{background:#fafbfc;border:1px solid var(--line);border-radius:6px;padding:13px}.aging-card span{font-size:11px;color:var(--muted)}.aging-card b{display:block;color:var(--navy);font-size:21px;margin:8px 0}.aging-card small{font-size:11px;color:var(--muted)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.controls input,.controls select{border:1px solid var(--line);border-radius:5px;background:white;padding:9px 10px;color:var(--ink);font:12px Arial}.search{min-width:220px}
+button{border:0;border-radius:5px;padding:9px 12px;font-size:12px;font-weight:bold;cursor:pointer}.secondary{background:#edf1f4;color:var(--navy)}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:1150px}thead{background:#f4f6f8}th{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#68798a;text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:11px 10px;border-bottom:1px solid #edf0f2;font-size:12px;white-space:nowrap}tbody tr:hover{background:#fafbfd}.name{font-weight:bold;color:var(--navy)}.money{font-weight:bold}.age-tag{font-size:10px;font-weight:bold;border-radius:4px;padding:5px 7px}.recent{background:#edf3ef;color:var(--green)}.mid{background:#f6f0e5;color:var(--amber)}.old{background:#f8eaea;color:var(--red)}
+.notice{background:#f8f2e8;color:#6e5734;padding:12px 14px;border-radius:6px;font-size:11px;line-height:1.5;margin-bottom:18px}
+.empty{text-align:center;color:var(--muted);padding:25px}.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0;color:var(--muted);font-size:10px}
+@media(max-width:900px){.metrics,.aging{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main{padding:14px}.metrics,.aging{grid-template-columns:1fr}h1{font-size:24px}}
+@media print{body{background:white}header{padding:18px}.no-print{display:none!important}main{padding:8px}.panel,.metric{break-inside:avoid}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="header-content">
-    <div class="brand">
-      SocialEyes
-      <small>OPTICAL BX</small>
-    </div>
-
-    <div class="header-title">
-      <h1>Patient Receivables</h1>
-      <p>UNPAID GLASSES · AGING · COLLECTION PRIORITIES</p>
-    </div>
-  </div>
-</header>
-
+<header><div class="head">
+<div class="brand">SocialEyes<small>OPTICAL BX</small></div>
+<div><h1>Patient Receivables Report</h1><div class="subtitle">UNPAID GLASSES · AGING · COLLECTION PRIORITIES</div></div>
+</div></header>
 <main>
-
-  <!-- SUMMARY -->
-
-  <div class="section-label">FINANCIAL OVERVIEW</div>
-
-  <section class="metrics">
-
-    <div class="metric">
-      <div class="metric-title">Total Outstanding</div>
-      <div class="metric-value" id="totalOutstanding">$0</div>
-      <div class="metric-description">Remaining patient balances</div>
-    </div>
-
-    <div class="metric">
-      <div class="metric-title">Unpaid Orders</div>
-      <div class="metric-value" id="totalOrders">0</div>
-      <div class="metric-description">Glasses with unpaid balances</div>
-    </div>
-
-    <div class="metric">
-      <div class="metric-title">Average Balance</div>
-      <div class="metric-value" id="averageBalance">$0</div>
-      <div class="metric-description">Per unpaid order</div>
-    </div>
-
-    <div class="metric">
-      <div class="metric-title">Over 60 Days</div>
-      <div class="metric-value" id="over60">$0</div>
-      <div class="metric-description">Older outstanding balances</div>
-    </div>
-
-  </section>
-
-  <!-- AGING -->
-
-  <section class="panel">
-    <div class="panel-header">
-      <div>
-        <h2>Outstanding Aging</h2>
-        <p>Breakdown of patient balances by time outstanding</p>
-      </div>
-    </div>
-
-    <div class="panel-body">
-      <div class="aging-grid">
-
-        <div class="aging-card">
-          <div class="label">0–30 Days</div>
-          <div class="amount" id="age0">$0</div>
-          <div class="count" id="count0">0 orders</div>
-        </div>
-
-        <div class="aging-card">
-          <div class="label">31–60 Days</div>
-          <div class="amount" id="age31">$0</div>
-          <div class="count" id="count31">0 orders</div>
-        </div>
-
-        <div class="aging-card">
-          <div class="label">61–90 Days</div>
-          <div class="amount" id="age61">$0</div>
-          <div class="count" id="count61">0 orders</div>
-        </div>
-
-        <div class="aging-card">
-          <div class="label">90+ Days</div>
-          <div class="amount" id="age90">$0</div>
-          <div class="count" id="count90">0 orders</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ADD PATIENT -->
-
-  <section class="panel no-print">
-    <div class="panel-header">
-      <div>
-        <h2>Add Unpaid Glasses Order</h2>
-        <p>Enter the patient and remaining balance information</p>
-      </div>
-    </div>
-
-    <div class="panel-body">
-
-      <form id="patientForm">
-
-        <div class="form-grid">
-
-          <div>
-            <label for="patientName">Patient Name</label>
-            <input id="patientName" required placeholder="Patient name">
-          </div>
-
-          <div>
-            <label for="serviceDate">Service Date</label>
-            <input id="serviceDate" type="date" required>
-          </div>
-
-          <div>
-            <label for="provider">Insurance Provider</label>
-            <input id="provider" placeholder="Provider">
-          </div>
-
-          <div>
-            <label for="balance">Outstanding Balance ($)</label>
-            <input id="balance" type="number" min="0.01"
-                   step="0.01" required placeholder="0.00">
-          </div>
-
-          <div>
-            <label for="status">Follow-Up Status</label>
-            <select id="status">
-              <option>Not Contacted</option>
-              <option>Contacted</option>
-              <option>Awaiting Patient</option>
-              <option>Needs Review</option>
-            </select>
-          </div>
-
-        </div>
-
-        <button class="primary-button" type="submit">
-          + Add Order
-        </button>
-
-      </form>
-    </div>
-  </section>
-
-  <!-- PATIENT TABLE -->
-
-  <section class="panel">
-
-    <div class="panel-header">
-      <div>
-        <h2>Patient Collection Priority List</h2>
-        <p>Oldest outstanding glasses appear first</p>
-      </div>
-    </div>
-
-    <div class="panel-body">
-
-      <div class="toolbar no-print">
-
-        <div class="toolbar-left">
-          <input class="search-box" id="search"
-                 placeholder="Search patient or provider...">
-
-          <select id="ageFilter">
-            <option value="all">All Aging Periods</option>
-            <option value="0">0–30 Days</option>
-            <option value="31">31–60 Days</option>
-            <option value="61">61–90 Days</option>
-            <option value="90">90+ Days</option>
-          </select>
-
-          <select id="statusFilter">
-            <option value="all">All Follow-Up Statuses</option>
-            <option>Not Contacted</option>
-            <option>Contacted</option>
-            <option>Awaiting Patient</option>
-            <option>Needs Review</option>
-          </select>
-        </div>
-
-        <div class="toolbar-right">
-          <button class="secondary-button" onclick="exportCSV()">
-            Export CSV
-          </button>
-
-          <button class="secondary-button" onclick="window.print()">
-            Print List
-          </button>
-        </div>
-
-      </div>
-
-      <div class="table-wrap">
-
-        <table>
-          <thead>
-            <tr>
-              <th>Patient Name</th>
-              <th>Service Date</th>
-              <th>Provider</th>
-              <th>Outstanding Balance</th>
-              <th>Days Outstanding</th>
-              <th>Aging</th>
-              <th>Follow-Up Status</th>
-              <th class="no-print">Action</th>
-            </tr>
-          </thead>
-
-          <tbody id="patientTable"></tbody>
-        </table>
-
-        <div id="emptyState" class="empty-state">
-          No unpaid glasses orders entered yet.
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="footer">
-    <span>SocialEyes Optical BX · Patient Receivables Report</span>
-    <span>Internal business reporting</span>
-  </div>
-
+<div class="notice no-print"><b>Privacy reminder:</b> This report contains patient-identifiable information. Do not publish this file or its embedded records on a public GitHub Pages site. Use only an employer-approved, access-controlled location.</div>
+<p class="eyebrow">FINANCIAL OVERVIEW</p>
+<section class="metrics">
+<div class="metric"><label>Total outstanding</label><strong id="total">$0</strong><small>Remaining patient balances</small></div>
+<div class="metric"><label>Unpaid orders</label><strong id="orders">0</strong><small>Records with positive balance</small></div>
+<div class="metric"><label>Average balance</label><strong id="average">$0</strong><small>Per unpaid record</small></div>
+<div class="metric"><label>Over 60 days</label><strong id="older">$0</strong><small>Balances aged more than 60 days</small></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h2>Outstanding Aging</h2><p>Amounts and count of patients by service-date age</p></div></div>
+<div class="panel-body"><div class="aging" id="agingCards"></div></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h2>Patient Collection Priority List</h2><p>Oldest unpaid balances first · fixed snapshot from the information provided</p></div><div class="controls no-print"><button class="secondary" onclick="window.print()">Print</button><button class="secondary" id="export">Export CSV</button></div></div>
+<div class="panel-body">
+<div class="controls no-print" style="margin-bottom:14px">
+<input id="search" class="search" placeholder="Search name or provider">
+<select id="ageFilter"><option value="all">All aging periods</option><option value="0">0–30 days</option><option value="31">31–60 days</option><option value="61">61–90 days</option><option value="90">90+ days</option></select>
+<select id="statusFilter"><option value="all">All statuses</option><option>Pending</option><option>Not Contacted</option><option>Contacted</option><option>Awaiting Patient</option><option>Needs Review</option><option>Paid</option></select>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Patient name</th><th>DOB</th><th>Service date</th><th>Insurance provider</th><th>Glasses type</th><th>Service cost</th><th>Coverage</th><th>Outstanding</th><th>Days outstanding</th><th>Aging</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="empty" class="empty" style="display:none">No records match the selected filters.</div>
+</div></section>
+<div class="footer"><span>SocialEyes Optical BX · Internal receivables report</span><span>Snapshot updates only when new information is provided</span></div>
 </main>
-
 <script>
-/*
-  DEMO MODE:
-  This dashboard uses browser localStorage.
-  Do not use real patient information on a public GitHub Pages site.
-*/
+const INITIAL_DATA = [
+{"id":"1","name":"Joseph Abubonsrah","dob":"1970-02-07","serviceDate":"2026-11-09","provider":"Metro Plus/Med","type":"Progressive","cost":350,"coverage":0,"balance":350,"status":"Pending"},
+{"id":"2","name":"James Brown","dob":"1935-04-16","serviceDate":"2026-11-05","provider":"Eye Med","type":"Bifocal","cost":672,"coverage":447,"balance":225,"status":"Pending"},
+{"id":"3","name":"Josephus Benett","dob":"1972-05-01","serviceDate":"2026-09-24","provider":"Metro Plus/Med","type":"Bifocal","cost":2020,"coverage":1720,"balance":300,"status":"Pending"},
+{"id":"4","name":"Votcaw Cornrog","dob":"1972-05-01","serviceDate":"2026-09-25","provider":"Primary Medical","type":"Exclusive","cost":450,"coverage":0,"balance":450,"status":"Pending"},
+{"id":"5","name":"Isabel Colon","dob":"1972-05-01","serviceDate":"2026-10-23","provider":"Eye Med","type":"Bifocal","cost":150,"coverage":0,"balance":150,"status":"Pending"},
+{"id":"6","name":"Kevin Corona","dob":"1995-05-09","serviceDate":"2026-08-18","provider":"N/A","type":"Single Vision","cost":750,"coverage":0,"balance":750,"status":"Pending"},
+{"id":"7","name":"Danisa Corona","dob":"1990-11-09","serviceDate":"2026-11-03","provider":"Self Pay","type":"Single Vision","cost":250,"coverage":0,"balance":250,"status":"Pending"},
+{"id":"8","name":"Antonia Clotter","dob":"1951-08-12","serviceDate":"2026-10-21","provider":"March Vision Care","type":"Poly","cost":1389,"coverage":989,"balance":400,"status":"Pending"},
+{"id":"9","name":"Felix Castrillon","dob":"1977-05-13","serviceDate":"2026-06-22","provider":"N/A","type":"Flat Top","cost":477,"coverage":0,"balance":477,"status":"Pending"},
+{"id":"10","name":"Dawn Croom","dob":"1966-09-01","serviceDate":"2026-08-11","provider":"Eye Med","type":"Bifocal","cost":150,"coverage":80,"balance":70,"status":"Pending"},
+{"id":"11","name":"Claudia Castillo d Colinderas","dob":"1954-10-31","serviceDate":"2026-12-02","provider":"Primary Medical","type":"Bifocal","cost":300,"coverage":0,"balance":0,"status":"Pending"},
+{"id":"12","name":"Kayla Calvillo","dob":"2001-12-19","serviceDate":"2026-11-05","provider":"Eye Med","type":"Trifocal","cost":300,"coverage":80,"balance":220,"status":"Pending"},
+{"id":"13","name":"Maria T Crisostomo","dob":"1989-11-17","serviceDate":"2026-05-26","provider":"Medicaid","type":"Single Vision","cost":600,"coverage":60,"balance":540,"status":"Pending"},
+{"id":"14","name":"Nathaniel Dunlap","dob":"1951-02-19","serviceDate":"2026-11-05","provider":"March Vision Care","type":"Poly","cost":700,"coverage":350,"balance":350,"status":"Pending"},
+{"id":"15","name":"Edwin Diaz","dob":"","serviceDate":"2026-11-19","provider":"Metro Plus/Med","type":"Bifocal","cost":447,"coverage":125,"balance":322,"status":"Pending"},
+{"id":"16","name":"Tina Dejesus","dob":"2026-04-26","serviceDate":"2026-11-11","provider":"N/A","type":"Distance Glasses","cost":125,"coverage":0,"balance":125,"status":"Pending"},
+{"id":"17","name":"Jose Delgado","dob":"1996-12-19","serviceDate":"2026-08-20","provider":"Self Pay","type":"Poly","cost":300,"coverage":0,"balance":300,"status":"Pending"},
+{"id":"18","name":"Raul Espada","dob":"1952-11-05","serviceDate":"2026-10-22","provider":"N/A","type":"Bifocal","cost":150,"coverage":0,"balance":150,"status":"Pending"},
+{"id":"19","name":"Rosalba Espinoza","dob":"1976-02-16","serviceDate":"2026-06-12","provider":"N/A","type":"Poly","cost":450,"coverage":0,"balance":450,"status":"Pending"},
+{"id":"20","name":"Othcere Enock","dob":"1989-05-22","serviceDate":"2026-04-29","provider":"Eye Med","type":"Distance Glasses","cost":100,"coverage":0,"balance":100,"status":"Pending"},
+{"id":"21","name":"Freddy Fernandez","dob":"1981-12-02","serviceDate":"2026-11-27","provider":"Self Pay","type":"Poly","cost":143.75,"coverage":0,"balance":143.75,"status":"Pending"},
+{"id":"22","name":"Jefri Feliz","dob":"1991-01-02","serviceDate":"2026-11-17","provider":"Eye Med","type":"Photex","cost":1050,"coverage":0,"balance":1050,"status":"Pending"},
+{"id":"23","name":"Alexis Gonzalez","dob":"1976-02-18","serviceDate":"2026-07-29","provider":"VSP","type":"Exclusive, Blue","cost":250,"coverage":0,"balance":250,"status":"Pending"},
+{"id":"24","name":"Roynet Gainy","dob":"1969-04-07","serviceDate":"2026-04-28","provider":"March Vision Care","type":"Bifocal","cost":250,"coverage":0,"balance":250,"status":"Pending"},
+{"id":"25","name":"Carl Gibson","dob":"1956-09-22","serviceDate":"2026-09-18","provider":"Eye Med","type":"Exclusive","cost":30,"coverage":0,"balance":30,"status":"Pending"},
+{"id":"26","name":"Eva Gaillard","dob":"1952-07-14","serviceDate":"2026-07-21","provider":"Eye Med","type":"Reading Glasses","cost":450,"coverage":0,"balance":450,"status":"Pending"},
+{"id":"27","name":"Fernandez Yessica","dob":"1982-11-19","serviceDate":"2026-11-27","provider":"Eye Med","type":"Progressive","cost":118.75,"coverage":0,"balance":118.75,"status":"Pending"},
+{"id":"28","name":"Manual Herrera","dob":"1976-03-27","serviceDate":"2026-12-04","provider":"Medicaid","type":"Distance Glasses","cost":300,"coverage":0,"balance":300,"status":"Pending"},
+{"id":"29","name":"Juan Portillo","dob":"1974-10-13","serviceDate":"2026-12-01","provider":"Self Pay","type":"Progressive, Poly","cost":170,"coverage":0,"balance":170,"status":"Pending"},
+{"id":"30","name":"Kiendra Mathias","dob":"1996-11-20","serviceDate":"2026-11-27","provider":"Self Pay","type":"Distance Glasses, Poly","cost":137.5,"coverage":0,"balance":137.5,"status":"Pending"},
+{"id":"31","name":"Quirumbay Flor","dob":"1952-12-31","serviceDate":"2026-11-30","provider":"Eye Med","type":"Progressive","cost":375,"coverage":0,"balance":375,"status":"Pending"},
+{"id":"32","name":"Bella Ortiz","dob":"1978-04-27","serviceDate":"2026-12-01","provider":"Eye Med","type":"Bifocal","cost":176,"coverage":0,"balance":176,"status":"Pending"},
+{"id":"33","name":"Marilyn Swinson","dob":"1960-04-27","serviceDate":"2026-11-18","provider":"Eye Med","type":"Bifocal","cost":105,"coverage":0,"balance":105,"status":"Pending"},
+{"id":"34","name":"Cheryl a Davis","dob":"1956-07-05","serviceDate":"2026-11-19","provider":"Metro Plus/Med","type":"Progressive","cost":525,"coverage":0,"balance":525,"status":"Pending"},
+{"id":"35","name":"Maurice Merril","dob":"1992-06-06","serviceDate":"2026-11-06","provider":"Eye Med","type":"Progressive","cost":835,"coverage":385,"balance":450,"status":"Pending"},
+{"id":"36","name":"Jose Coreas","dob":"1959-01-07","serviceDate":"2026-11-10","provider":"Eye Med","type":"Bifocal","cost":572,"coverage":452,"balance":120,"status":"Pending"},
+{"id":"37","name":"Sanatana Cuello","dob":"1968-04-22","serviceDate":"2026-12-01","provider":"Eye Med","type":"Progressive","cost":300,"coverage":0,"balance":300,"status":"Pending"},
+{"id":"38","name":"Zamira Briggs","dob":"2017-11-29","serviceDate":"2026-12-07","provider":"Primary Medical","type":"Distance Glasses, Poly","cost":125,"coverage":0,"balance":125,"status":"Pending"}
+];
 
-const STORAGE_KEY = "socialeyes_demo_receivables";
+const records = INITIAL_DATA.map(r=>({...r}));
+const money = n => Number(n||0).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const daysOld = date => {
+  if(!date) return 0;
+  const d = new Date(date+"T00:00:00");
+  const now = new Date(); now.setHours(0,0,0,0);
+  return Math.max(0,Math.floor((now-d)/86400000));
+};
+const bucket = n => n<=30?"0":n<=60?"31":n<=90?"61":"90";
+const label = n => n<=30?"0–30 days":n<=60?"31–60 days":n<=90?"61–90 days":"90+ days";
+const tagClass = n => n<=30?"recent":n<=60?"mid":"old";
 
-let patients = JSON.parse(
-  localStorage.getItem(STORAGE_KEY) || "[]"
-);
-
-const money = value =>
-  Number(value).toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD"
-  });
-
-function daysOutstanding(serviceDate) {
-  const start = new Date(serviceDate + "T00:00:00");
-  const today = new Date();
-
-  today.setHours(0, 0, 0, 0);
-
-  return Math.max(
-    0,
-    Math.floor((today - start) / 86400000)
-  );
+function makeCell(text, cls=""){
+  const td=document.createElement("td"); td.textContent=text; if(cls)td.className=cls; return td;
 }
+function render(){
+  const unpaid=records.filter(r=>Number(r.balance)>0 && r.status!=="Paid");
+  const total=unpaid.reduce((s,r)=>s+Number(r.balance),0);
+  const aged=unpaid.filter(r=>daysOld(r.serviceDate)>60).reduce((s,r)=>s+Number(r.balance),0);
+  document.getElementById("total").textContent=money(total);
+  document.getElementById("orders").textContent=unpaid.length;
+  document.getElementById("average").textContent=money(unpaid.length?total/unpaid.length:0);
+  document.getElementById("older").textContent=money(aged);
 
-function agingBucket(days) {
-  if (days <= 30) return "0";
-  if (days <= 60) return "31";
-  if (days <= 90) return "61";
-  return "90";
-}
+  const buckets={"0":{sum:0,count:0},"31":{sum:0,count:0},"61":{sum:0,count:0},"90":{sum:0,count:0}};
+  unpaid.forEach(r=>{const b=bucket(daysOld(r.serviceDate));buckets[b].sum+=Number(r.balance);buckets[b].count++;});
+  document.getElementById("agingCards").innerHTML=["0","31","61","90"].map(b=>{
+    const name={"0":"0–30 days","31":"31–60 days","61":"61–90 days","90":"90+ days"}[b];
+    return `<div class="aging-card"><span>${name}</span><b>${money(buckets[b].sum)}</b><small>${buckets[b].count} unpaid records</small></div>`;
+  }).join("");
 
-function agingLabel(days) {
-  if (days <= 30) return "0–30 Days";
-  if (days <= 60) return "31–60 Days";
-  if (days <= 90) return "61–90 Days";
-  return "90+ Days";
-}
+  const term=document.getElementById("search").value.toLowerCase();
+  const ageFilter=document.getElementById("ageFilter").value;
+  const statusFilter=document.getElementById("statusFilter").value;
+  const filtered=records.map(r=>({...r,days:daysOld(r.serviceDate)}))
+    .filter(r=>(r.name.toLowerCase().includes(term)||r.provider.toLowerCase().includes(term))
+      &&(ageFilter==="all"||bucket(r.days)===ageFilter)
+      &&(statusFilter==="all"||r.status===statusFilter))
+    .sort((a,b)=>b.days-a.days);
 
-function agingClass(days) {
-  if (days <= 30) return "age-recent";
-  if (days <= 60) return "age-medium";
-  return "age-old";
-}
-
-function saveData() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(patients)
-  );
-}
-
-function updateMetrics() {
-  const total = patients.reduce(
-    (sum, patient) => sum + Number(patient.balance),
-    0
-  );
-
-  const count = patients.length;
-
-  const older60 = patients
-    .filter(patient => daysOutstanding(patient.serviceDate) > 60)
-    .reduce((sum, patient) => sum + Number(patient.balance), 0);
-
-  document.getElementById("totalOutstanding").textContent =
-    money(total);
-
-  document.getElementById("totalOrders").textContent =
-    count;
-
-  document.getElementById("averageBalance").textContent =
-    money(count ? total / count : 0);
-
-  document.getElementById("over60").textContent =
-    money(older60);
-
-  const buckets = {
-    "0": { total: 0, count: 0 },
-    "31": { total: 0, count: 0 },
-    "61": { total: 0, count: 0 },
-    "90": { total: 0, count: 0 }
-  };
-
-  patients.forEach(patient => {
-    const days = daysOutstanding(patient.serviceDate);
-    const bucket = agingBucket(days);
-
-    buckets[bucket].total += Number(patient.balance);
-    buckets[bucket].count++;
-  });
-
-  ["0", "31", "61", "90"].forEach(bucket => {
-    document.getElementById("age" + bucket).textContent =
-      money(buckets[bucket].total);
-
-    document.getElementById("count" + bucket).textContent =
-      buckets[bucket].count + " orders";
+  const tbody=document.getElementById("rows"); tbody.innerHTML="";
+  document.getElementById("empty").style.display=filtered.length?"none":"block";
+  filtered.forEach(r=>{
+    const tr=document.createElement("tr");
+    [r.name,r.dob||"—",r.serviceDate,r.provider,r.type,money(r.cost),money(r.coverage),money(r.balance),r.days+" days"].forEach((v,i)=>tr.appendChild(makeCell(v,i===0?"name":i===7?"money":"")));
+    const td=document.createElement("td");
+    const badge=document.createElement("span");
+    badge.className="age-tag "+tagClass(r.days);
+    badge.textContent=label(r.days);
+    td.appendChild(badge);tr.appendChild(td);
+    tr.appendChild(makeCell(r.status));
+    tbody.appendChild(tr);
   });
 }
 
-function createCell(text, className = "") {
-  const td = document.createElement("td");
-  td.textContent = text;
+["search","ageFilter","statusFilter"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
 
-  if (className) td.className = className;
-
-  return td;
-}
-
-function renderTable() {
-  const table = document.getElementById("patientTable");
-  const emptyState = document.getElementById("emptyState");
-
-  table.innerHTML = "";
-
-  const searchTerm =
-    document.getElementById("search").value.toLowerCase();
-
-  const ageFilter =
-    document.getElementById("ageFilter").value;
-
-  const statusFilter =
-    document.getElementById("statusFilter").value;
-
-  const filtered = patients
-    .map(patient => ({
-      ...patient,
-      days: daysOutstanding(patient.serviceDate)
-    }))
-    .filter(patient => {
-      const matchesSearch =
-        patient.name.toLowerCase().includes(searchTerm) ||
-        patient.provider.toLowerCase().includes(searchTerm);
-
-      const matchesAge =
-        ageFilter === "all" ||
-        agingBucket(patient.days) === ageFilter;
-
-      const matchesStatus =
-        statusFilter === "all" ||
-        patient.status === statusFilter;
-
-      return matchesSearch && matchesAge && matchesStatus;
-    })
-    .sort((a, b) => b.days - a.days);
-
-  emptyState.style.display =
-    filtered.length ? "none" : "block";
-
-  filtered.forEach(patient => {
-    const row = document.createElement("tr");
-
-    row.appendChild(
-      createCell(patient.name, "patient-name")
-    );
-
-    row.appendChild(
-      createCell(patient.serviceDate)
-    );
-
-    row.appendChild(
-      createCell(patient.provider || "—")
-    );
-
-    row.appendChild(
-      createCell(money(patient.balance), "balance")
-    );
-
-    row.appendChild(
-      createCell(patient.days + " days")
-    );
-
-    const ageCell = document.createElement("td");
-
-    const badge = document.createElement("span");
-    badge.className = "age-badge " + agingClass(patient.days);
-    badge.textContent = agingLabel(patient.days);
-
-    ageCell.appendChild(badge);
-    row.appendChild(ageCell);
-
-    const statusCell = document.createElement("td");
-    const statusSelect = document.createElement("select");
-
-    statusSelect.className = "status-select no-print";
-
-    [
-      "Not Contacted",
-      "Contacted",
-      "Awaiting Patient",
-      "Needs Review"
-    ].forEach(status => {
-      const option = document.createElement("option");
-      option.value = status;
-      option.textContent = status;
-
-      if (status === patient.status) {
-        option.selected = true;
-      }
-
-      statusSelect.appendChild(option);
-    });
-
-    statusSelect.addEventListener("change", () => {
-      patient.status = statusSelect.value;
-      saveData();
-    });
-
-    statusCell.appendChild(statusSelect);
-
-    const printStatus = document.createElement("span");
-    printStatus.className = "print-status";
-    printStatus.textContent = patient.status;
-    printStatus.style.display = "none";
-
-    statusCell.appendChild(printStatus);
-    row.appendChild(statusCell);
-
-    const actionCell = document.createElement("td");
-    actionCell.className = "no-print";
-
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "danger-button row-delete";
-    deleteButton.textContent = "Remove";
-
-    deleteButton.addEventListener("click", () => {
-      if (confirm("Remove this demo record?")) {
-        patients = patients.filter(
-          item => item.id !== patient.id
-        );
-
-        saveData();
-        updateDashboard();
-      }
-    });
-
-    actionCell.appendChild(deleteButton);
-    row.appendChild(actionCell);
-
-    table.appendChild(row);
-  });
-}
-
-function updateDashboard() {
-  updateMetrics();
-  renderTable();
-}
-
-document.getElementById("patientForm")
-  .addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const name =
-      document.getElementById("patientName").value.trim();
-
-    const serviceDate =
-      document.getElementById("serviceDate").value;
-
-    const provider =
-      document.getElementById("provider").value.trim();
-
-    const balance =
-      Number(document.getElementById("balance").value);
-
-    const status =
-      document.getElementById("status").value;
-
-    if (!name || !serviceDate || balance <= 0) {
-      alert("Please enter a name, service date, and valid balance.");
-      return;
-    }
-
-    patients.push({
-      id: Date.now().toString(),
-      name,
-      serviceDate,
-      provider,
-      balance,
-      status
-    });
-
-    saveData();
-    updateDashboard();
-
-    this.reset();
-  });
-
-document.getElementById("search")
-  .addEventListener("input", renderTable);
-
-document.getElementById("ageFilter")
-  .addEventListener("change", renderTable);
-
-document.getElementById("statusFilter")
-  .addEventListener("change", renderTable);
-
-function exportCSV() {
-  const rows = [
-    [
-      "Patient Name",
-      "Service Date",
-      "Provider",
-      "Outstanding Balance",
-      "Days Outstanding",
-      "Aging",
-      "Follow-Up Status"
-    ]
-  ];
-
-  patients
-    .slice()
-    .sort((a, b) =>
-      daysOutstanding(b.serviceDate) -
-      daysOutstanding(a.serviceDate)
-    )
-    .forEach(patient => {
-      const days = daysOutstanding(patient.serviceDate);
-
-      rows.push([
-        patient.name,
-        patient.serviceDate,
-        patient.provider,
-        patient.balance,
-        days,
-        agingLabel(days),
-        patient.status
-      ]);
-    });
-
-  const csv = rows.map(row =>
-    row.map(value =>
-      '"' + String(value).replace(/"/g, '""') + '"'
-    ).join(",")
-  ).join("\n");
-
-  const blob = new Blob([csv], {
-    type: "text/csv;charset=utf-8;"
-  });
-
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "socialeyes-demo-receivables.csv";
-
-  link.click();
-
+document.getElementById("export").addEventListener("click",()=>{
+  const headers=["Patient Name","DOB","Service Date","Insurance Provider","Glasses Type","Service Cost","Insurance Coverage","Outstanding Balance","Days Outstanding","Status"];
+  const data=records.slice().sort((a,b)=>daysOld(b.serviceDate)-daysOld(a.serviceDate)).map(r=>[r.name,r.dob,r.serviceDate,r.provider,r.type,r.cost,r.coverage,r.balance,daysOld(r.serviceDate),r.status]);
+  const csv=[headers,...data].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="SocialEyes-Receivables.csv";a.click();
   URL.revokeObjectURL(url);
-}
-
-updateDashboard();
+});
+render();
 </script>
-
 </body>
 </html>
