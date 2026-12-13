@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialEyes Optical BX | Receivables Report</title>
+
+<style>
+:root {
+  --navy: #10263f;
+  --blue: #426f9c;
+  --light-blue: #dce7f0;
+  --cream: #f6f3ed;
+  --white: #ffffff;
+  --text: #1b2c40;
+  --muted: #738092;
+  --border: #e2e5e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 32px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+
+.brand small {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 7px;
+}
+
+.header-report {
+  text-align: right;
+}
+
+.header-report h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: normal;
+  margin: 0;
+}
+
+.header-report p {
+  color: #c4d1df;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+main {
+  max-width: 1500px;
+  margin: auto;
+  padding: 28px;
+}
+
+.report-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.report-controls label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+input, select, button {
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 6px;
+  color: var(--text);
+}
+
+button {
+  background: var(--navy);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #294967;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.metric {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 22px;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.metric-value {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  margin: 12px 0 8px;
+  color: var(--navy);
+}
+
+.metric-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.panel-heading {
+  background: var(--navy);
+  color: white;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.panel-content {
+  padding: 20px;
+}
+
+.chart-placeholder {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.aging-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 17px 0;
+  font-size: 12px;
+}
+
+.aging-label {
+  width: 75px;
+}
+
+.aging-track {
+  flex: 1;
+  height: 9px;
+  background: #edf0f3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.aging-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 10px;
+}
+
+.aging-amount {
+  width: 65px;
+  text-align: right;
+  font-weight: bold;
+}
+
+.insight {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.insight:last-child {
+  border-bottom: none;
+}
+
+.insight-title {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.insight-text {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.action-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.action-list li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.action-list li:last-child {
+  border-bottom: none;
+}
+
+.action-number {
+  color: var(--blue);
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+footer {
+  margin-top: 30px;
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 1000px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .section-grid .insights-panel {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 650px) {
+  main {
+    padding: 15px;
+  }
+
+  header {
+    padding: 25px;
+  }
+
+  .header-report {
+    text-align: left;
+  }
+
+  .metrics,
+  .section-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-grid .insights-panel {
+    grid-column: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    SocialEyes
+    <small>OPTICAL BX</small>
+  </div>
+
+  <div class="header-report">
+    <h1>Patient Receivables Report</h1>
+    <p>UNPAID GLASSES BALANCES · BUSINESS PERFORMANCE</p>
+  </div>
+</header>
+
+<main>
+
+  <div class="report-controls">
+    <div>
+      <label for="reportMonth">REPORTING PERIOD</label>
+      <input type="month" id="reportMonth" value="2026-11">
+    </div>
+
+    <button onclick="window.print()">Print Report</button>
+  </div>
+
+  <!-- FINANCIAL METRICS -->
+
+  <section class="metrics">
+
+    <div class="metric">
+      <div class="metric-label">Total Outstanding</div>
+      <div class="metric-value" id="totalOutstanding">$11,055</div>
+      <div class="metric-note">Remaining patient balances</div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">Unpaid Orders</div>
+      <div class="metric-value" id="unpaidOrders">38</div>
+      <div class="metric-note">Orders on current report</div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">Average Balance</div>
+      <div class="metric-value" id="averageBalance">$291</div>
+      <div class="metric-note">Average per unpaid order</div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">Over 60 Days</div>
+      <div class="metric-value" id="over60">$—</div>
+      <div class="metric-note">Requires aging data</div>
+    </div>
+
+  </section>
+
+  <!-- ANALYSIS -->
+
+  <section class="section-grid">
+
+    <div class="panel">
+      <div class="panel-heading">Outstanding Balance Aging</div>
+      <div class="panel-content">
+
+        <div class="aging-row">
+          <div class="aging-label">0–30 Days</div>
+          <div class="aging-track">
+            <div class="aging-fill" style="width:40%"></div>
+          </div>
+          <div class="aging-amount">—</div>
+        </div>
+
+        <div class="aging-row">
+          <div class="aging-label">31–60 Days</div>
+          <div class="aging-track">
+            <div class="aging-fill" style="width:30%"></div>
+          </div>
+          <div class="aging-amount">—</div>
+        </div>
+
+        <div class="aging-row">
+          <div class="aging-label">61–90 Days</div>
+          <div class="aging-track">
+            <div class="aging-fill" style="width:20%"></div>
+          </div>
+          <div class="aging-amount">—</div>
+        </div>
+
+        <div class="aging-row">
+          <div class="aging-label">90+ Days</div>
+          <div class="aging-track">
+            <div class="aging-fill" style="width:10%"></div>
+          </div>
+          <div class="aging-amount">—</div>
+        </div>
+
+        <div class="chart-placeholder">
+          Actual aging amounts can be connected to the report data.
+        </div>
+
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading">Monthly Outstanding Balance Trend</div>
+      <div class="panel-content">
+        <div class="chart-placeholder">
+          <div style="font-size:36px;color:#10263f">—</div>
+          <p>Monthly balances require historical totals.</p>
+          <p>This chart will show whether outstanding patient balances are increasing or decreasing over time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel insights-panel">
+      <div class="panel-heading">Management Insights</div>
+      <div class="panel-content">
+
+        <div class="insight">
+          <div class="insight-title">Outstanding Receivables</div>
+          <div class="insight-text">
+            $11,055 remains in patient balances for unpaid glasses.
+          </div>
+        </div>
+
+        <div class="insight">
+          <div class="insight-title">Collection Opportunity</div>
+          <div class="insight-text">
+            Following up on unpaid orders may help improve cash flow.
+          </div>
+        </div>
+
+        <div class="insight">
+          <div class="insight-title">Operational Focus</div>
+          <div class="insight-text">
+            Review older balances and identify orders requiring additional follow-up.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- BUSINESS ACTIONS -->
+
+  <section class="bottom-grid">
+
+    <div class="panel">
+      <div class="panel-heading">Business Performance Priorities</div>
+      <div class="panel-content">
+        <ul class="action-list">
+          <li>
+            <span class="action-number">01</span>
+            Review outstanding patient balances regularly.
+          </li>
+          <li>
+            <span class="action-number">02</span>
+            Prioritize follow-up on older unpaid glasses.
+          </li>
+          <li>
+            <span class="action-number">03</span>
+            Monitor monthly changes in outstanding balances.
+          </li>
+          <li>
+            <span class="action-number">04</span>
+            Establish a consistent payment and pickup follow-up process.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading">Executive Summary</div>
+      <div class="panel-content">
+        <p style="font-size:14px;line-height:1.8;color:#536274">
+          SocialEyes Optical BX currently has
+          <strong>$11,055</strong> in outstanding patient balances
+          across <strong>38 unpaid glasses orders</strong>.
+        </p>
+
+        <p style="font-size:14px;line-height:1.8;color:#536274">
+          Improving follow-up consistency and monitoring the age
+          of unpaid balances may help reduce outstanding receivables
+          and support stronger cash flow.
+        </p>
+
+        <p style="font-size:12px;color:#8994a1">
+          This report is intended for internal business review.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <span>SocialEyes Optical BX · Internal Management Report</span>
+    <span>Patient Receivables & Collection Performance</span>
+  </footer>
+
+</main>
+
+<script>
+const total = 11055;
+const orders = 38;
+
+document.getElementById("totalOutstanding").textContent =
+  total.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0
+  });
+
+document.getElementById("unpaidOrders").textContent =
+  orders.toLocaleString();
+
+document.getElementById("averageBalance").textContent =
+  (total / orders).toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0
+  });
+</script>
+
+</body>
+</html>
