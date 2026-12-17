@@ -26,58 +26,6 @@ body {
   color:var(--ink);
   font:14px Arial,Helvetica,sans-serif;
 }
-
-/* PASSWORD SCREEN */
-#loginScreen {
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:var(--navy);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.login-box {
-  background:white;
-  width:100%;
-  max-width:360px;
-  padding:35px;
-  border-radius:10px;
-  text-align:center;
-}
-.login-box h2 {
-  font:26px Georgia,serif;
-  color:var(--navy);
-  margin:0 0 8px;
-}
-.login-box p {
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:22px;
-}
-.login-box input {
-  width:100%;
-  padding:12px;
-  border:1px solid var(--line);
-  border-radius:5px;
-  margin-bottom:12px;
-  font-size:16px;
-  text-align:center;
-}
-.login-box button {
-  width:100%;
-  padding:12px;
-  background:var(--navy);
-  color:white;
-}
-#loginError {
-  color:var(--red);
-  font-size:12px;
-  margin-top:12px;
-  display:none;
-}
-
 header {
   background:var(--navy);
   color:white;
@@ -214,7 +162,6 @@ main {
   font-size:11px;
   color:var(--muted);
 }
-
 .controls {
   display:flex;
   gap:9px;
@@ -305,7 +252,6 @@ tbody tr:hover { background:#fafbfd; }
   color:var(--muted);
   font-size:10px;
 }
-
 @media(max-width:900px) {
   .metrics,.aging {
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -327,30 +273,6 @@ tbody tr:hover { background:#fafbfd; }
 </head>
 
 <body>
-
-<!-- PASSWORD SCREEN -->
-<div id="loginScreen">
-  <div class="login-box">
-    <div class="brand" style="color:#142b45;margin-bottom:25px;">
-      SocialEyes
-      <small style="color:#748293;">OPTICAL BX</small>
-    </div>
-
-    <h2>Welcome Back</h2>
-    <p>Enter the password to access the receivables report.</p>
-
-    <input
-      type="password"
-      id="passwordInput"
-      placeholder="Enter password"
-      autocomplete="current-password"
-    >
-
-    <button onclick="checkPassword()">Access Report</button>
-
-    <div id="loginError">Incorrect password. Please try again.</div>
-  </div>
-</div>
 
 <header>
   <div class="head">
@@ -384,31 +306,26 @@ tbody tr:hover { background:#fafbfd; }
     <strong id="total">$0.00</strong>
     <small>Remaining patient balances</small>
   </div>
-
   <div class="metric">
     <label>Unpaid Orders</label>
     <strong id="orders">0</strong>
     <small>Records with positive balance</small>
   </div>
-
   <div class="metric">
     <label>Average Balance</label>
     <strong id="average">$0.00</strong>
     <small>Per unpaid record</small>
   </div>
-
   <div class="metric">
     <label>Payments Received</label>
     <strong id="received">$0.00</strong>
     <small>Total payments recorded</small>
   </div>
-
   <div class="metric">
     <label>Total Lenses Cost</label>
     <strong id="lensTotal">$0.00</strong>
     <small>Separate internal expense</small>
   </div>
-
   <div class="metric">
     <label>Over 60 Days</label>
     <strong id="older">$0.00</strong>
@@ -423,7 +340,6 @@ tbody tr:hover { background:#fafbfd; }
       <p>Amounts and count of patients by service-date age</p>
     </div>
   </div>
-
   <div class="panel-body">
     <div class="aging" id="agingCards"></div>
   </div>
@@ -435,7 +351,6 @@ tbody tr:hover { background:#fafbfd; }
       <h2>Patient Collection Priority List</h2>
       <p>Oldest unpaid balances first · Updated patient records</p>
     </div>
-
     <div class="controls no-print">
       <button class="secondary" onclick="window.print()">Print</button>
       <button class="secondary" id="export">Export CSV</button>
@@ -444,10 +359,7 @@ tbody tr:hover { background:#fafbfd; }
 
   <div class="panel-body">
     <div class="controls no-print" style="margin-bottom:14px">
-      <input
-        id="search"
-        class="search"
-        placeholder="Search name or provider">
+      <input id="search" class="search" placeholder="Search name or provider">
 
       <select id="ageFilter">
         <option value="all">All aging periods</option>
@@ -506,33 +418,10 @@ tbody tr:hover { background:#fafbfd; }
 <script>
 
 // ========================================
-// PASSWORD SCREEN
-// ========================================
-
-function checkPassword() {
-  const password = document.getElementById("passwordInput").value;
-
-  if (password === "1234") {
-    document.getElementById("loginScreen").style.display = "none";
-  } else {
-    document.getElementById("loginError").style.display = "block";
-    document.getElementById("passwordInput").value = "";
-    document.getElementById("passwordInput").focus();
-  }
-}
-
-document.getElementById("passwordInput").addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    checkPassword();
-  }
-});
-
-// ========================================
-// PATIENT RECORDS - GLASSES REPORT 2026
+// UPDATED PATIENT RECORDS - GLASSES REPORT
 // ========================================
 
 const INITIAL_DATA = [
-
 {id:"1",name:"Joseph Abubonsrah",dob:"02/07/1970",serviceDate:"2026-11-09",provider:"Metro Plus/Med",type:"Progressive",cost:350,received:0,lensesCost:null,balance:350,status:"Pending"},
 {id:"2",name:"James Brown",dob:"04/16/1935",serviceDate:"2026-11-05",provider:"Eye Med",type:"Bifocal",cost:672,received:447,lensesCost:null,balance:225,status:"Pending"},
 {id:"3",name:"Josephus Benett",dob:"05/01/1972",serviceDate:"2026-09-24",provider:"Metro Plus/Med",type:"Bifocal",cost:2020,received:1720,lensesCost:null,balance:300,status:"Pending"},
@@ -543,7 +432,7 @@ const INITIAL_DATA = [
 {id:"8",name:"Antonia Clotter",dob:"08/12/1951",serviceDate:"2026-10-21",provider:"March Vision Care",type:"Poly",cost:1389,received:989,lensesCost:null,balance:400,status:"Pending"},
 {id:"9",name:"Felix Castrillon",dob:"05/13/1977",serviceDate:"2026-06-22",provider:"N/A",type:"Flat Top",cost:477,received:0,lensesCost:null,balance:477,status:"Pending"},
 {id:"10",name:"Dawn Croom",dob:"09/01/1966",serviceDate:"2026-08-11",provider:"Eye Med",type:"Bifocal",cost:150,received:80,lensesCost:null,balance:70,status:"Pending"},
-{id:"11",name:"Claudia Castillo d Colinderas",dob:"10/31/1954",serviceDate:"2026-12-02",provider:"Primary Medical",type:"Bifocal",cost:300,received:0,lensesCost:null,balance:0,status:"Pending"},
+{id:"11",name:"Claudia Castillo d Colinderas",dob:"10/31/1954",serviceDate:"2026-12-02",provider:"Primary Medical",type:"Bifocal",cost:300,received:0,lensesCost:null,balance:300,status:"Pending"},
 {id:"12",name:"Kayla Calvillo",dob:"12/19/2001",serviceDate:"2026-11-05",provider:"Eye Med",type:"Trifocal",cost:300,received:80,lensesCost:null,balance:220,status:"Pending"},
 {id:"13",name:"Maria T Crisostomo",dob:"11/17/1989",serviceDate:"2026-05-26",provider:"Medicaid",type:"Single Vision",cost:600,received:60,lensesCost:null,balance:540,status:"Pending"},
 {id:"14",name:"Nathaniel Dunlap",dob:"02/19/1951",serviceDate:"2026-11-05",provider:"March Vision Care",type:"Poly",cost:700,received:350,lensesCost:null,balance:350,status:"Pending"},
@@ -585,12 +474,22 @@ const INITIAL_DATA = [
 {id:"50",name:"Luis Laboriel Chavez",dob:"10/26/1964",serviceDate:"2026-11-09",provider:"Eye Med",type:"Bifocal",cost:50,received:0,lensesCost:null,balance:50,status:"Pending"},
 {id:"51",name:"Brian Lagarenne",dob:"06/02/1989",serviceDate:"2026-05-13",provider:"Eye Med",type:"Photex",cost:150,received:0,lensesCost:null,balance:150,status:"Pending"},
 {id:"52",name:"Anthonella Valderrambertho",dob:"09/23/1025",serviceDate:"2026-12-09",provider:"Eye Med",type:"Distance Glasses, Poly",cost:125,received:0,lensesCost:null,balance:125,status:"Pending"},
-{id:"53",name:"Eduvies Sanchez",dob:"10/21/1960",serviceDate:"2026-12-07",provider:"Eye Med",type:"Bifocal",cost:500,received:0,lensesCost:null,balance:500,status:"Pending"}
+{id:"53",name:"Eduvies Sanchez",dob:"10/21/1960",serviceDate:"2026-12-07",provider:"Eye Med",type:"Bifocal",cost:500,received:0,lensesCost:null,balance:500,status:"Pending"},
 
+{id:"54",name:"Fabian Mejia",dob:"03/13/1945",serviceDate:"2026-06-04",provider:"Eye Med",type:"Flat Top",cost:150,received:0,lensesCost:null,balance:150,status:"Pending"},
+{id:"55",name:"Ann Matos",dob:"02/21/1960",serviceDate:"2026-06-08",provider:"Eye Med",type:"Poly",cost:300,received:0,lensesCost:null,balance:300,status:"Pending"},
+{id:"56",name:"Angel Mendez",dob:"08/16/1967",serviceDate:"2026-12-07",provider:"Eye Med",type:"Bifocal",cost:550,received:0,lensesCost:null,balance:550,status:"Pending"},
+{id:"57",name:"Carlos Morales",dob:"07/19/1964",serviceDate:"2026-09-25",provider:"Eye Med",type:"Progressive, Exclusive",cost:800,received:100,lensesCost:null,balance:700,status:"Pending"},
+{id:"58",name:"Guillermina Monserratt",dob:"01/10/1951",serviceDate:"2026-07-02",provider:"Eye Med",type:"Poly, Exclusive",cost:200,received:0,lensesCost:null,balance:200,status:"Pending"},
+{id:"59",name:"Mariano Manzano Hernandez",dob:"11/21/1988",serviceDate:"2026-05-27",provider:"Primary Medical",type:"Distance Glasses, Poly",cost:900,received:400,lensesCost:null,balance:500,status:"Pending"},
+{id:"60",name:"Sibonisile Mthiyane",dob:"07/02/1987",serviceDate:"2026-05-06",provider:"Eye Med",type:"Progressive",cost:500,received:0,lensesCost:null,balance:500,status:"Pending"},
+{id:"61",name:"Edgar Mejia Segarra",dob:"01/29/1950",serviceDate:"2026-11-19",provider:"Eye Med",type:"Progressive",cost:500,received:200,lensesCost:null,balance:300,status:"Pending"},
+{id:"62",name:"Judith Moore",dob:"01/11/1959",serviceDate:"2026-03-30",provider:"Eye Med",type:"Progressive, Poly",cost:500,received:350,lensesCost:null,balance:150,status:"Pending"},
+{id:"63",name:"Berta Melendez",dob:"06/07/1972",serviceDate:"2026-08-04",provider:"Self Pay",type:"Bifocal",cost:325,received:125,lensesCost:null,balance:200,status:"Pending"},
+{id:"64",name:"Erica McLaughlin",dob:"09/08/1981",serviceDate:"2026-04-29",provider:"Medicaid",type:"Exclusive",cost:250,received:50,lensesCost:null,balance:200,status:"Pending"},
+{id:"65",name:"Adiana Ortiz",dob:"08/23/1962",serviceDate:"2026-05-04",provider:"Eye Med",type:"Photex, Bifocal",cost:200,received:0,lensesCost:null,balance:200,status:"Pending"},
+{id:"66",name:"Yostin Ortiz Pena",dob:"01/22/1993",serviceDate:"2026-05-11",provider:"Primary Medical",type:"Distance Glasses, Poly",cost:450,received:125,lensesCost:null,balance:325,status:"Pending"}
 ];
-
-// Incomplete duplicate "Patterson, John" row omitted.
-// The complete John Patterson record is already included above.
 
 const records = INITIAL_DATA.map(r=>({...r}));
 
@@ -643,7 +542,6 @@ function makeCell(text,cls="") {
 // ========================================
 
 function render() {
-
   const unpaid=records.filter(r=>
     Number(r.balance)>0 && r.status!=="Paid"
   );
@@ -674,8 +572,6 @@ function render() {
   document.getElementById("lensTotal").textContent=money(lensesTotal);
   document.getElementById("older").textContent=money(aged);
 
-  // AGING BREAKDOWN
-
   const buckets={
     "0":{sum:0,count:0},
     "31":{sum:0,count:0},
@@ -691,7 +587,6 @@ function render() {
 
   document.getElementById("agingCards").innerHTML=
     ["0","31","61","90"].map(b=>{
-
       const names={
         "0":"0–30 days",
         "31":"31–60 days",
@@ -708,11 +603,7 @@ function render() {
       `;
     }).join("");
 
-  // FILTERS
-
-  const term=document.getElementById("search")
-    .value.toLowerCase();
-
+  const term=document.getElementById("search").value.toLowerCase();
   const ageFilter=document.getElementById("ageFilter").value;
   const statusFilter=document.getElementById("statusFilter").value;
 
@@ -728,8 +619,6 @@ function render() {
     )
     .sort((a,b)=>b.days-a.days);
 
-  // TABLE
-
   const tbody=document.getElementById("rows");
   tbody.innerHTML="";
 
@@ -737,7 +626,6 @@ function render() {
     filtered.length?"none":"block";
 
   filtered.forEach(r=>{
-
     const tr=document.createElement("tr");
 
     [
@@ -761,25 +649,20 @@ function render() {
 
     const ageCell=document.createElement("td");
     const badge=document.createElement("span");
-
     badge.className="age-tag "+tagClass(r.days);
     badge.textContent=label(r.days);
-
     ageCell.appendChild(badge);
     tr.appendChild(ageCell);
 
     const statusCell=document.createElement("td");
     const statusBadge=document.createElement("span");
-
     statusBadge.className="status-tag";
     statusBadge.textContent=r.status;
-
     statusCell.appendChild(statusBadge);
     tr.appendChild(statusCell);
 
     tbody.appendChild(tr);
   });
-
 }
 
 // ========================================
@@ -798,7 +681,6 @@ function render() {
 // ========================================
 
 document.getElementById("export").addEventListener("click",()=>{
-
   const headers=[
     "Patient Name",
     "DOB",
@@ -847,16 +729,13 @@ document.getElementById("export").addEventListener("click",()=>{
 
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
-
   a.href=url;
   a.download="SocialEyes-Glasses-Report-2026.csv";
   a.click();
-
   URL.revokeObjectURL(url);
 });
 
 // INITIAL RENDER
-
 render();
 
 </script>
