@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SocialEyes Optical BX | Holiday Receivables</title>
+<title>SocialEyes Optical BX | Glasses Report 2026</title>
 
 <style>
 :root {
@@ -42,8 +43,7 @@ header {
   background:
     radial-gradient(ellipse at 85% 0%,rgba(112,153,184,.25),transparent 45%),
     linear-gradient(120deg,#10243b,#1c3854 65%,#294b68);
-  border-bottom:5px solid transparent;
-  border-image:linear-gradient(90deg,#a83242,#f4f7fa,#a83242) 1;
+  border-bottom:5px solid var(--red);
   padding:30px 4% 27px;
 }
 
@@ -64,11 +64,10 @@ header::before {
 }
 
 @keyframes twinkle {
-  from { opacity:.2; }
-  to { opacity:.65; }
+  from {opacity:.2}
+  to {opacity:.65}
 }
 
-/* FALLING SNOW */
 .snow {
   position:absolute;
   inset:0;
@@ -80,7 +79,7 @@ header::before {
 .snowflake {
   position:absolute;
   top:-20px;
-  color:#fff;
+  color:white;
   opacity:.75;
   font-size:12px;
   animation:snowfall linear infinite;
@@ -88,16 +87,10 @@ header::before {
 }
 
 @keyframes snowfall {
-  0% {
-    transform:translate3d(0,-20px,0) rotate(0deg);
-    opacity:0;
-  }
-  10% { opacity:.8; }
-  90% { opacity:.65; }
-  100% {
-    transform:translate3d(35px,350px,0) rotate(180deg);
-    opacity:0;
-  }
+  0% {transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}
+  10% {opacity:.8}
+  90% {opacity:.65}
+  100% {transform:translate3d(35px,350px,0) rotate(180deg);opacity:0}
 }
 
 .head {
@@ -156,7 +149,6 @@ h1 {
   background:#91adc5;
 }
 
-/* GLASSES ABOVE INSURANCE BUTTON */
 .report-link-wrap {
   display:flex;
   flex-direction:column;
@@ -171,7 +163,6 @@ h1 {
   display:flex;
   align-items:center;
   justify-content:center;
-  margin:0;
 }
 
 .glasses-decoration svg {
@@ -191,9 +182,7 @@ h1 {
   display:inline-block;
 }
 
-.report-link:hover {
-  background:rgba(255,255,255,.12);
-}
+.report-link:hover {background:rgba(255,255,255,.12)}
 
 /* PAGE */
 main {
@@ -222,6 +211,7 @@ main::before {
   margin:0 0 13px;
 }
 
+/* METRICS */
 .metrics {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -273,9 +263,9 @@ main::before {
   font-size:11px;
 }
 
-.metric:first-child { border-top:3px solid var(--red); }
-.metric:nth-child(2) { border-top:3px solid var(--green); }
-.metric:nth-child(3) { border-top:3px solid #9bb9d1; }
+.metric:first-child {border-top:3px solid var(--red)}
+.metric:nth-child(2) {border-top:3px solid var(--green)}
+.metric:nth-child(3) {border-top:3px solid #9bb9d1}
 
 /* PANELS */
 .panel {
@@ -306,7 +296,7 @@ main::before {
   font-size:11px;
 }
 
-.panel-body { padding:19px; }
+.panel-body {padding:19px}
 
 /* AGING */
 .aging {
@@ -339,10 +329,10 @@ main::before {
   color:var(--muted);
 }
 
-.aging-card:nth-child(1) { border-top:3px solid #9bb9d1; }
-.aging-card:nth-child(2) { border-top:3px solid #7b9fbb; }
-.aging-card:nth-child(3) { border-top:3px solid #b38b69; }
-.aging-card:nth-child(4) { border-top:3px solid #a83242; }
+.aging-card:nth-child(1) {border-top:3px solid #9bb9d1}
+.aging-card:nth-child(2) {border-top:3px solid #7b9fbb}
+.aging-card:nth-child(3) {border-top:3px solid #b38b69}
+.aging-card:nth-child(4) {border-top:3px solid #a83242}
 
 /* FILTERS */
 .controls {
@@ -366,7 +356,7 @@ main::before {
   border-color:#89a8c0;
 }
 
-.search { min-width:220px; }
+.search {min-width:220px}
 
 button {
   border:0;
@@ -383,10 +373,10 @@ button {
   border:1px solid #dce7ef;
 }
 
-.secondary:hover { background:#dce8f0; }
+.secondary:hover {background:#dce8f0}
 
 /* TABLE */
-.table-wrap { overflow:auto; }
+.table-wrap {overflow:auto}
 
 table {
   width:100%;
@@ -394,7 +384,7 @@ table {
   min-width:1350px;
 }
 
-thead { background:#edf3f7; }
+thead {background:#edf3f7}
 
 th {
   font-size:10px;
@@ -414,14 +404,14 @@ td {
   white-space:nowrap;
 }
 
-tbody tr:hover { background:#f5f9fc; }
+tbody tr:hover {background:#f5f9fc}
 
 .name {
   font-weight:bold;
   color:var(--navy);
 }
 
-.money { font-weight:bold; }
+.money {font-weight:bold}
 
 .age-tag {
   font-size:10px;
@@ -430,9 +420,9 @@ tbody tr:hover { background:#f5f9fc; }
   padding:5px 7px;
 }
 
-.recent { background:#edf3ef;color:var(--green); }
-.mid { background:#f6f0e5;color:var(--amber); }
-.old { background:#f8eaea;color:var(--red); }
+.recent {background:#edf3ef;color:var(--green)}
+.mid {background:#f6f0e5;color:var(--amber)}
+.old {background:#f8eaea;color:var(--red)}
 
 .status-tag {
   display:inline-block;
@@ -462,46 +452,33 @@ tbody tr:hover { background:#f5f9fc; }
   border-top:1px solid var(--line);
 }
 
-.footer span:last-child { color:#718ca3; }
+.footer span:last-child {color:#718ca3}
 
 @media(max-width:900px) {
-  .metrics,.aging {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
+  .metrics,.aging {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media(max-width:600px) {
-  main { padding:14px; }
-  .metrics,.aging { grid-template-columns:1fr; }
-  h1 { font-size:24px; }
-  .brand { font-size:26px; }
-
-  .head {
-    justify-content:center;
-    text-align:center;
-  }
-
-  .holiday-line {
-    justify-content:center;
-  }
-
-  .report-link-wrap {
-    width:100%;
-    align-items:center;
-  }
+  main {padding:14px}
+  .metrics,.aging {grid-template-columns:1fr}
+  h1 {font-size:24px}
+  .brand {font-size:26px}
+  .head {justify-content:center;text-align:center}
+  .holiday-line {justify-content:center}
+  .report-link-wrap {width:100%;align-items:center}
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .snowflake { animation:none; display:none; }
-  header::before { animation:none; }
+  .snowflake {animation:none;display:none}
+  header::before {animation:none}
 }
 
 @media print {
-  body { background:white; }
-  header { padding:18px; }
-  .snow,.no-print { display:none!important; }
-  main { padding:8px; }
-  .panel,.metric { break-inside:avoid; }
+  body {background:white}
+  header {padding:18px}
+  .snow,.no-print {display:none!important}
+  main {padding:8px}
+  .panel,.metric {break-inside:avoid}
 }
 </style>
 </head>
@@ -530,7 +507,6 @@ tbody tr:hover { background:#f5f9fc; }
       </div>
     </div>
 
-    <!-- GLASSES ARE NOW DIRECTLY ABOVE THE BUTTON -->
     <div class="report-link-wrap">
 
       <div class="glasses-decoration">
@@ -541,11 +517,9 @@ tbody tr:hover { background:#f5f9fc; }
             fill="none" stroke="#d9e8f4" stroke-width="3"/>
           <path d="M58 27 Q60 22 62 27" fill="none" stroke="#d9e8f4" stroke-width="3"/>
           <path d="M13 27 L5 21 M107 27 L115 21" stroke="#d9e8f4" stroke-width="3" fill="none"/>
-
           <path d="M22 13 Q30 -2 44 7 L49 14 Z" fill="#a83242"/>
           <path d="M22 13 Q33 10 48 14" stroke="#fff" stroke-width="5" fill="none"/>
           <circle cx="47" cy="7" r="4" fill="#fff"/>
-
           <path d="M78 13 Q85 -2 99 7 L104 14 Z" fill="#a83242"/>
           <path d="M78 13 Q89 10 103 14" stroke="#fff" stroke-width="5" fill="none"/>
           <circle cx="102" cy="7" r="4" fill="#fff"/>
@@ -553,7 +527,7 @@ tbody tr:hover { background:#f5f9fc; }
       </div>
 
       <a class="report-link"
-         href="https://portfolio-andrea.github.io/Insurance-Recievables-Chart-SocialEyesOpticalBx/"
+         href="https://portfolio-andrea.github.io/Insurance-Glasses/"
          target="_blank"
          rel="noopener noreferrer">
         Insurance Report ↗
@@ -622,6 +596,7 @@ tbody tr:hover { background:#f5f9fc; }
 </section>
 
 <section class="panel">
+
   <div class="panel-head">
     <div>
       <h2>Patient Collection Priority List</h2>
@@ -637,6 +612,7 @@ tbody tr:hover { background:#f5f9fc; }
   <div class="panel-body">
 
     <div class="controls no-print" style="margin-bottom:14px">
+
       <input id="search" class="search" placeholder="Search name or provider">
 
       <select id="ageFilter">
@@ -656,6 +632,7 @@ tbody tr:hover { background:#f5f9fc; }
         <option>Needs Review</option>
         <option>Paid</option>
       </select>
+
     </div>
 
     <div class="table-wrap">
@@ -676,6 +653,7 @@ tbody tr:hover { background:#f5f9fc; }
             <th>Status</th>
           </tr>
         </thead>
+
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -712,6 +690,7 @@ for(let i=0;i<32;i++) {
 
 // PATIENT RECORDS
 const INITIAL_DATA = [
+
 {id:"1",name:"Joseph Abubonsrah",dob:"02/07/1970",serviceDate:"2026-11-09",provider:"Metro Plus/Med",type:"Progressive",cost:350,received:0,lensesCost:null,balance:350,status:"Pending"},
 {id:"2",name:"James Brown",dob:"04/16/1935",serviceDate:"2026-11-05",provider:"Eye Med",type:"Bifocal",cost:672,received:447,lensesCost:null,balance:225,status:"Pending"},
 {id:"3",name:"Josephus Benett",dob:"05/01/1972",serviceDate:"2026-09-24",provider:"Metro Plus/Med",type:"Bifocal",cost:2020,received:1720,lensesCost:null,balance:300,status:"Pending"},
@@ -777,7 +756,9 @@ const INITIAL_DATA = [
 {id:"63",name:"Berta Melendez",dob:"06/07/1972",serviceDate:"2026-08-04",provider:"Self Pay",type:"Bifocal",cost:325,received:125,lensesCost:null,balance:200,status:"Pending"},
 {id:"64",name:"Erica McLaughlin",dob:"09/08/1981",serviceDate:"2026-04-29",provider:"Medicaid",type:"Exclusive",cost:250,received:50,lensesCost:null,balance:200,status:"Pending"},
 {id:"65",name:"Adiana Ortiz",dob:"08/23/1962",serviceDate:"2026-05-04",provider:"Eye Med",type:"Photex, Bifocal",cost:200,received:0,lensesCost:null,balance:200,status:"Pending"},
-{id:"66",name:"Yostin Ortiz Pena",dob:"01/22/1993",serviceDate:"2026-05-11",provider:"Primary Medical",type:"Distance Glasses, Poly",cost:450,received:125,lensesCost:null,balance:325,status:"Pending"}
+{id:"66",name:"Yostin Ortiz Pena",dob:"01/22/1993",serviceDate:"2026-05-11",provider:"Primary Medical",type:"Distance Glasses, Poly",cost:450,received:125,lensesCost:null,balance:325,status:"Pending"},
+{id:"67",name:"Ilmida Salas",dob:"02/20/1967",serviceDate:"2026-12-08",provider:"Primary Medical",type:"Reading Glasses",cost:225,received:125,lensesCost:null,balance:100,status:"Pending"}
+
 ];
 
 const records = INITIAL_DATA.map(r=>({...r}));
@@ -791,9 +772,9 @@ const money = n =>
 
 const daysOld = date => {
   if(!date) return 0;
-  const d = new Date(date+"T00:00:00");
+  const d=new Date(date+"T00:00:00");
   if(isNaN(d)) return 0;
-  const now = new Date();
+  const now=new Date();
   now.setHours(0,0,0,0);
   return Math.max(0,Math.floor((now-d)/86400000));
 };
