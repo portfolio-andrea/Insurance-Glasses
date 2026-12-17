@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,7 +83,7 @@ header::before {
   color:#fff;
   opacity:.75;
   font-size:12px;
-  animation: snowfall linear infinite;
+  animation:snowfall linear infinite;
   text-shadow:0 0 7px rgba(255,255,255,.8);
 }
 
@@ -157,16 +156,27 @@ h1 {
   background:#91adc5;
 }
 
+/* GLASSES ABOVE INSURANCE BUTTON */
+.report-link-wrap {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  position:relative;
+  z-index:2;
+}
+
 .glasses-decoration {
   display:flex;
   align-items:center;
-  gap:12px;
-  margin-top:13px;
+  justify-content:center;
+  margin:0;
 }
 
 .glasses-decoration svg {
-  width:65px;
-  height:37px;
+  width:75px;
+  height:42px;
   overflow:visible;
 }
 
@@ -178,6 +188,7 @@ h1 {
   padding:10px 14px;
   border-radius:5px;
   transition:.2s;
+  display:inline-block;
 }
 
 .report-link:hover {
@@ -262,17 +273,9 @@ main::before {
   font-size:11px;
 }
 
-.metric:first-child {
-  border-top:3px solid var(--red);
-}
-
-.metric:nth-child(2) {
-  border-top:3px solid var(--green);
-}
-
-.metric:nth-child(3) {
-  border-top:3px solid #9bb9d1;
-}
+.metric:first-child { border-top:3px solid var(--red); }
+.metric:nth-child(2) { border-top:3px solid var(--green); }
+.metric:nth-child(3) { border-top:3px solid #9bb9d1; }
 
 /* PANELS */
 .panel {
@@ -459,9 +462,7 @@ tbody tr:hover { background:#f5f9fc; }
   border-top:1px solid var(--line);
 }
 
-.footer span:last-child {
-  color:#718ca3;
-}
+.footer span:last-child { color:#718ca3; }
 
 @media(max-width:900px) {
   .metrics,.aging {
@@ -474,6 +475,20 @@ tbody tr:hover { background:#f5f9fc; }
   .metrics,.aging { grid-template-columns:1fr; }
   h1 { font-size:24px; }
   .brand { font-size:26px; }
+
+  .head {
+    justify-content:center;
+    text-align:center;
+  }
+
+  .holiday-line {
+    justify-content:center;
+  }
+
+  .report-link-wrap {
+    width:100%;
+    align-items:center;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -494,7 +509,6 @@ tbody tr:hover { background:#f5f9fc; }
 <body>
 
 <header>
-
   <div class="snow" id="snow"></div>
 
   <div class="head">
@@ -514,6 +528,10 @@ tbody tr:hover { background:#f5f9fc; }
       <div class="holiday-line">
         A Winter Season at SocialEyes
       </div>
+    </div>
+
+    <!-- GLASSES ARE NOW DIRECTLY ABOVE THE BUTTON -->
+    <div class="report-link-wrap">
 
       <div class="glasses-decoration">
         <svg viewBox="0 0 120 65" aria-label="Christmas glasses illustration">
@@ -523,21 +541,25 @@ tbody tr:hover { background:#f5f9fc; }
             fill="none" stroke="#d9e8f4" stroke-width="3"/>
           <path d="M58 27 Q60 22 62 27" fill="none" stroke="#d9e8f4" stroke-width="3"/>
           <path d="M13 27 L5 21 M107 27 L115 21" stroke="#d9e8f4" stroke-width="3" fill="none"/>
+
           <path d="M22 13 Q30 -2 44 7 L49 14 Z" fill="#a83242"/>
           <path d="M22 13 Q33 10 48 14" stroke="#fff" stroke-width="5" fill="none"/>
           <circle cx="47" cy="7" r="4" fill="#fff"/>
+
           <path d="M78 13 Q85 -2 99 7 L104 14 Z" fill="#a83242"/>
           <path d="M78 13 Q89 10 103 14" stroke="#fff" stroke-width="5" fill="none"/>
           <circle cx="102" cy="7" r="4" fill="#fff"/>
         </svg>
       </div>
-    </div>
 
-    <a class="report-link"
-       href="https://portfolio-andrea.github.io/Insurance-Recievables-Chart-SocialEyesOpticalBx/"
-       target="_blank">
-      Insurance Report ↗
-    </a>
+      <a class="report-link"
+         href="https://portfolio-andrea.github.io/Insurance-Recievables-Chart-SocialEyesOpticalBx/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Insurance Report ↗
+      </a>
+
+    </div>
 
   </div>
 </header>
@@ -587,7 +609,6 @@ tbody tr:hover { background:#f5f9fc; }
 </section>
 
 <section class="panel">
-
   <div class="panel-head">
     <div>
       <h2>Outstanding Aging</h2>
@@ -598,11 +619,9 @@ tbody tr:hover { background:#f5f9fc; }
   <div class="panel-body">
     <div class="aging" id="agingCards"></div>
   </div>
-
 </section>
 
 <section class="panel">
-
   <div class="panel-head">
     <div>
       <h2>Patient Collection Priority List</h2>
@@ -618,7 +637,6 @@ tbody tr:hover { background:#f5f9fc; }
   <div class="panel-body">
 
     <div class="controls no-print" style="margin-bottom:14px">
-
       <input id="search" class="search" placeholder="Search name or provider">
 
       <select id="ageFilter">
@@ -638,7 +656,6 @@ tbody tr:hover { background:#f5f9fc; }
         <option>Needs Review</option>
         <option>Paid</option>
       </select>
-
     </div>
 
     <div class="table-wrap">
@@ -679,10 +696,7 @@ tbody tr:hover { background:#f5f9fc; }
 
 <script>
 
-// ========================================
 // SNOWFALL EFFECT
-// ========================================
-
 const snowContainer = document.getElementById("snow");
 
 for(let i=0;i<32;i++) {
@@ -696,10 +710,7 @@ for(let i=0;i<32;i++) {
   snowContainer.appendChild(flake);
 }
 
-// ========================================
-// UPDATED PATIENT RECORDS
-// ========================================
-
+// PATIENT RECORDS
 const INITIAL_DATA = [
 {id:"1",name:"Joseph Abubonsrah",dob:"02/07/1970",serviceDate:"2026-11-09",provider:"Metro Plus/Med",type:"Progressive",cost:350,received:0,lensesCost:null,balance:350,status:"Pending"},
 {id:"2",name:"James Brown",dob:"04/16/1935",serviceDate:"2026-11-05",provider:"Eye Med",type:"Bifocal",cost:672,received:447,lensesCost:null,balance:225,status:"Pending"},
@@ -771,10 +782,7 @@ const INITIAL_DATA = [
 
 const records = INITIAL_DATA.map(r=>({...r}));
 
-// ========================================
 // CALCULATIONS
-// ========================================
-
 const money = n =>
   Number(n ?? 0).toLocaleString("en-US",{
     style:"currency",
@@ -815,10 +823,7 @@ function makeCell(text,cls="") {
   return td;
 }
 
-// ========================================
 // MAIN REPORT
-// ========================================
-
 function render() {
 
   const unpaid=records.filter(r=>
@@ -944,10 +949,7 @@ function render() {
   });
 }
 
-// ========================================
 // FILTER EVENTS
-// ========================================
-
 ["search","ageFilter","statusFilter"].forEach(id=>{
   document.getElementById(id).addEventListener(
     id==="search"?"input":"change",
@@ -955,10 +957,7 @@ function render() {
   );
 });
 
-// ========================================
 // CSV EXPORT
-// ========================================
-
 document.getElementById("export").addEventListener("click",()=>{
 
   const headers=[
