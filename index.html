@@ -4,34 +4,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SocialEyes Optical BX | Receivables Management</title>
+<title>SocialEyes Optical BX | Holiday Receivables</title>
 
 <style>
 :root {
   --navy:#142b45;
+  --navy-light:#203d5b;
   --blue:#547a9b;
-  --paper:#f5f4f0;
+  --ice:#eaf2f8;
+  --paper:#f4f7fa;
   --ink:#233448;
   --muted:#748293;
-  --line:#e0e5e9;
+  --line:#dfe7ee;
   --white:#fff;
-  --red:#a44e4e;
+  --red:#a83242;
+  --green:#477b65;
   --amber:#9b7540;
-  --green:#537762;
 }
+
 * { box-sizing:border-box; }
+
 body {
   margin:0;
-  background:var(--paper);
+  background:
+    radial-gradient(circle at 10% 15%,rgba(255,255,255,.95) 0 1px,transparent 2px),
+    radial-gradient(circle at 80% 35%,rgba(255,255,255,.8) 0 1px,transparent 2px),
+    linear-gradient(135deg,#f4f7fa,#edf3f8);
+  background-size:90px 90px,130px 130px,auto;
   color:var(--ink);
   font:14px Arial,Helvetica,sans-serif;
 }
+
+/* WINTER HEADER */
 header {
-  background:var(--navy);
+  position:relative;
+  overflow:hidden;
   color:white;
-  padding:26px 4%;
+  background:
+    radial-gradient(ellipse at 85% 0%,rgba(112,153,184,.25),transparent 45%),
+    linear-gradient(120deg,#10243b,#1c3854 65%,#294b68);
+  border-bottom:5px solid transparent;
+  border-image:linear-gradient(90deg,#a83242,#f4f7fa,#a83242) 1;
+  padding:30px 4% 27px;
 }
+
+header::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.5;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+    radial-gradient(2px 2px at 80px 90px,#fff,transparent),
+    radial-gradient(1px 1px at 150px 45px,#fff,transparent),
+    radial-gradient(2px 2px at 220px 120px,#fff,transparent),
+    radial-gradient(1px 1px at 300px 20px,#fff,transparent);
+  background-size:350px 160px;
+  animation:twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity:.2; }
+  to { opacity:.65; }
+}
+
+/* FALLING SNOW */
+.snow {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+}
+
+.snowflake {
+  position:absolute;
+  top:-20px;
+  color:#fff;
+  opacity:.75;
+  font-size:12px;
+  animation: snowfall linear infinite;
+  text-shadow:0 0 7px rgba(255,255,255,.8);
+}
+
+@keyframes snowfall {
+  0% {
+    transform:translate3d(0,-20px,0) rotate(0deg);
+    opacity:0;
+  }
+  10% { opacity:.8; }
+  90% { opacity:.65; }
+  100% {
+    transform:translate3d(35px,350px,0) rotate(180deg);
+    opacity:0;
+  }
+}
+
 .head {
+  position:relative;
+  z-index:2;
   max-width:1500px;
   margin:auto;
   display:flex;
@@ -40,61 +112,136 @@ header {
   gap:20px;
   flex-wrap:wrap;
 }
+
 .brand {
-  font:30px Georgia,serif;
+  font:32px Georgia,serif;
   letter-spacing:-.5px;
 }
+
 .brand small {
   display:block;
   font:10px Arial;
   letter-spacing:4px;
   margin-top:6px;
-  color:#c5d2de;
+  color:#c5d7e6;
 }
+
 h1 {
-  font:normal 28px Georgia,serif;
+  font:normal 29px Georgia,serif;
   margin:0;
 }
+
 .subtitle {
   font-size:10px;
-  letter-spacing:1.8px;
-  color:#c5d2de;
-  margin-top:8px;
+  letter-spacing:2px;
+  color:#c5d7e6;
+  margin-top:9px;
 }
+
+.holiday-line {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:15px;
+  color:#d9e8f4;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.holiday-line::before,
+.holiday-line::after {
+  content:"";
+  height:1px;
+  width:30px;
+  background:#91adc5;
+}
+
+.glasses-decoration {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:13px;
+}
+
+.glasses-decoration svg {
+  width:65px;
+  height:37px;
+  overflow:visible;
+}
+
 .report-link {
   color:#fff;
   font-size:12px;
   text-decoration:none;
-  border:1px solid #8298aa;
+  border:1px solid #8ca5bb;
   padding:10px 14px;
   border-radius:5px;
+  transition:.2s;
 }
-.report-link:hover { background:#29445e; }
 
+.report-link:hover {
+  background:rgba(255,255,255,.12);
+}
+
+/* PAGE */
 main {
+  position:relative;
   max-width:1500px;
   margin:auto;
-  padding:26px 24px;
+  padding:28px 24px;
 }
+
+main::before {
+  content:"❄";
+  position:fixed;
+  left:2%;
+  bottom:10%;
+  font-size:55px;
+  color:#b7ccdc;
+  opacity:.17;
+  pointer-events:none;
+}
+
 .eyebrow {
   font-size:10px;
   font-weight:bold;
-  letter-spacing:1.6px;
+  letter-spacing:1.8px;
   color:var(--muted);
-  margin:0 0 12px;
+  margin:0 0 13px;
 }
+
 .metrics {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  margin-bottom:20px;
+  gap:13px;
+  margin-bottom:21px;
 }
+
 .metric,.panel {
-  background:white;
+  background:rgba(255,255,255,.94);
   border:1px solid var(--line);
-  border-radius:8px;
+  border-radius:9px;
+  box-shadow:0 4px 16px rgba(34,61,85,.045);
 }
-.metric { padding:18px; }
+
+.metric {
+  position:relative;
+  overflow:hidden;
+  padding:19px;
+}
+
+.metric::after {
+  content:"";
+  position:absolute;
+  right:-17px;
+  top:-20px;
+  width:65px;
+  height:65px;
+  border:1px solid rgba(84,122,155,.13);
+  border-radius:50%;
+}
+
 .metric label {
   display:block;
   color:var(--muted);
@@ -102,133 +249,188 @@ main {
   letter-spacing:1px;
   text-transform:uppercase;
 }
+
 .metric strong {
   display:block;
   font:32px Georgia,serif;
   color:var(--navy);
   margin:10px 0 6px;
 }
+
 .metric small {
   color:var(--muted);
   font-size:11px;
 }
+
+.metric:first-child {
+  border-top:3px solid var(--red);
+}
+
+.metric:nth-child(2) {
+  border-top:3px solid var(--green);
+}
+
+.metric:nth-child(3) {
+  border-top:3px solid #9bb9d1;
+}
+
+/* PANELS */
 .panel {
-  margin-bottom:18px;
+  margin-bottom:19px;
   overflow:hidden;
 }
+
 .panel-head {
-  padding:16px 18px;
+  padding:17px 19px;
   border-bottom:1px solid var(--line);
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:12px;
   flex-wrap:wrap;
+  background:linear-gradient(90deg,#fff,#f8fbfd);
 }
+
 .panel-head h2 {
   margin:0;
-  font-size:15px;
+  font:normal 17px Georgia,serif;
   color:var(--navy);
 }
+
 .panel-head p {
   margin:5px 0 0;
   color:var(--muted);
   font-size:11px;
 }
-.panel-body { padding:18px; }
 
+.panel-body { padding:19px; }
+
+/* AGING */
 .aging {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
+  gap:11px;
 }
+
 .aging-card {
-  background:#fafbfc;
+  background:linear-gradient(145deg,#fff,#f3f7fa);
   border:1px solid var(--line);
-  border-radius:6px;
-  padding:13px;
+  border-radius:7px;
+  padding:14px;
 }
+
 .aging-card span {
   font-size:11px;
   color:var(--muted);
 }
+
 .aging-card b {
   display:block;
   color:var(--navy);
-  font-size:21px;
-  margin:8px 0;
+  font:23px Georgia,serif;
+  margin:9px 0;
 }
+
 .aging-card small {
   font-size:11px;
   color:var(--muted);
 }
+
+.aging-card:nth-child(1) { border-top:3px solid #9bb9d1; }
+.aging-card:nth-child(2) { border-top:3px solid #7b9fbb; }
+.aging-card:nth-child(3) { border-top:3px solid #b38b69; }
+.aging-card:nth-child(4) { border-top:3px solid #a83242; }
+
+/* FILTERS */
 .controls {
   display:flex;
   gap:9px;
   flex-wrap:wrap;
   align-items:center;
 }
+
 .controls input,.controls select {
   border:1px solid var(--line);
   border-radius:5px;
   background:white;
-  padding:9px 10px;
+  padding:10px;
   color:var(--ink);
   font:12px Arial;
 }
+
+.controls input:focus,.controls select:focus {
+  outline:2px solid #c9dce9;
+  border-color:#89a8c0;
+}
+
 .search { min-width:220px; }
+
 button {
   border:0;
   border-radius:5px;
-  padding:9px 12px;
+  padding:10px 13px;
   font-size:12px;
   font-weight:bold;
   cursor:pointer;
 }
-.secondary {
-  background:#edf1f4;
-  color:var(--navy);
-}
-.secondary:hover { background:#e0e7ed; }
 
+.secondary {
+  background:#eaf1f6;
+  color:var(--navy);
+  border:1px solid #dce7ef;
+}
+
+.secondary:hover { background:#dce8f0; }
+
+/* TABLE */
 .table-wrap { overflow:auto; }
+
 table {
   width:100%;
   border-collapse:collapse;
   min-width:1350px;
 }
-thead { background:#f4f6f8; }
+
+thead { background:#edf3f7; }
+
 th {
   font-size:10px;
   text-transform:uppercase;
   letter-spacing:.5px;
   color:#68798a;
   text-align:left;
-  padding:12px 10px;
+  padding:13px 10px;
   border-bottom:1px solid var(--line);
   white-space:nowrap;
 }
+
 td {
   padding:11px 10px;
   border-bottom:1px solid #edf0f2;
   font-size:12px;
   white-space:nowrap;
 }
-tbody tr:hover { background:#fafbfd; }
+
+tbody tr:hover { background:#f5f9fc; }
+
 .name {
   font-weight:bold;
   color:var(--navy);
 }
+
 .money { font-weight:bold; }
+
 .age-tag {
   font-size:10px;
   font-weight:bold;
   border-radius:4px;
   padding:5px 7px;
 }
+
 .recent { background:#edf3ef;color:var(--green); }
 .mid { background:#f6f0e5;color:var(--amber); }
 .old { background:#f8eaea;color:var(--red); }
+
 .status-tag {
   display:inline-block;
   background:#f6f0e5;
@@ -238,34 +440,51 @@ tbody tr:hover { background:#fafbfd; }
   font-size:10px;
   font-weight:bold;
 }
+
 .empty {
   text-align:center;
   color:var(--muted);
   padding:25px;
 }
+
+/* FOOTER */
 .footer {
   display:flex;
   justify-content:space-between;
   gap:10px;
   flex-wrap:wrap;
-  padding:14px 0;
+  padding:17px 0;
   color:var(--muted);
   font-size:10px;
+  border-top:1px solid var(--line);
 }
+
+.footer span:last-child {
+  color:#718ca3;
+}
+
 @media(max-width:900px) {
   .metrics,.aging {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+
 @media(max-width:600px) {
   main { padding:14px; }
   .metrics,.aging { grid-template-columns:1fr; }
   h1 { font-size:24px; }
+  .brand { font-size:26px; }
 }
+
+@media(prefers-reduced-motion:reduce) {
+  .snowflake { animation:none; display:none; }
+  header::before { animation:none; }
+}
+
 @media print {
   body { background:white; }
   header { padding:18px; }
-  .no-print { display:none!important; }
+  .snow,.no-print { display:none!important; }
   main { padding:8px; }
   .panel,.metric { break-inside:avoid; }
 }
@@ -275,7 +494,11 @@ tbody tr:hover { background:#fafbfd; }
 <body>
 
 <header>
+
+  <div class="snow" id="snow"></div>
+
   <div class="head">
+
     <div class="brand">
       SocialEyes
       <small>OPTICAL BX</small>
@@ -283,8 +506,30 @@ tbody tr:hover { background:#fafbfd; }
 
     <div>
       <h1>Patient Receivables Report</h1>
+
       <div class="subtitle">
         UNPAID GLASSES · AGING · COLLECTION PRIORITIES
+      </div>
+
+      <div class="holiday-line">
+        A Winter Season at SocialEyes
+      </div>
+
+      <div class="glasses-decoration">
+        <svg viewBox="0 0 120 65" aria-label="Christmas glasses illustration">
+          <path d="M13 27 Q13 13 27 13 H44 Q57 13 58 27 L55 42 Q53 53 39 53 H27 Q14 53 13 40 Z"
+            fill="none" stroke="#d9e8f4" stroke-width="3"/>
+          <path d="M62 27 Q63 13 76 13 H93 Q107 13 107 27 L107 40 Q106 53 93 53 H81 Q67 53 65 42 Z"
+            fill="none" stroke="#d9e8f4" stroke-width="3"/>
+          <path d="M58 27 Q60 22 62 27" fill="none" stroke="#d9e8f4" stroke-width="3"/>
+          <path d="M13 27 L5 21 M107 27 L115 21" stroke="#d9e8f4" stroke-width="3" fill="none"/>
+          <path d="M22 13 Q30 -2 44 7 L49 14 Z" fill="#a83242"/>
+          <path d="M22 13 Q33 10 48 14" stroke="#fff" stroke-width="5" fill="none"/>
+          <circle cx="47" cy="7" r="4" fill="#fff"/>
+          <path d="M78 13 Q85 -2 99 7 L104 14 Z" fill="#a83242"/>
+          <path d="M78 13 Q89 10 103 14" stroke="#fff" stroke-width="5" fill="none"/>
+          <circle cx="102" cy="7" r="4" fill="#fff"/>
+        </svg>
       </div>
     </div>
 
@@ -293,6 +538,7 @@ tbody tr:hover { background:#fafbfd; }
        target="_blank">
       Insurance Report ↗
     </a>
+
   </div>
 </header>
 
@@ -301,56 +547,68 @@ tbody tr:hover { background:#fafbfd; }
 <p class="eyebrow">FINANCIAL OVERVIEW</p>
 
 <section class="metrics">
+
   <div class="metric">
     <label>Total Outstanding</label>
     <strong id="total">$0.00</strong>
     <small>Remaining patient balances</small>
   </div>
+
   <div class="metric">
     <label>Unpaid Orders</label>
     <strong id="orders">0</strong>
     <small>Records with positive balance</small>
   </div>
+
   <div class="metric">
     <label>Average Balance</label>
     <strong id="average">$0.00</strong>
     <small>Per unpaid record</small>
   </div>
+
   <div class="metric">
     <label>Payments Received</label>
     <strong id="received">$0.00</strong>
     <small>Total payments recorded</small>
   </div>
+
   <div class="metric">
     <label>Total Lenses Cost</label>
     <strong id="lensTotal">$0.00</strong>
     <small>Separate internal expense</small>
   </div>
+
   <div class="metric">
     <label>Over 60 Days</label>
     <strong id="older">$0.00</strong>
     <small>Balances aged more than 60 days</small>
   </div>
+
 </section>
 
 <section class="panel">
+
   <div class="panel-head">
     <div>
       <h2>Outstanding Aging</h2>
       <p>Amounts and count of patients by service-date age</p>
     </div>
   </div>
+
   <div class="panel-body">
     <div class="aging" id="agingCards"></div>
   </div>
+
 </section>
 
 <section class="panel">
+
   <div class="panel-head">
     <div>
       <h2>Patient Collection Priority List</h2>
       <p>Oldest unpaid balances first · Updated patient records</p>
     </div>
+
     <div class="controls no-print">
       <button class="secondary" onclick="window.print()">Print</button>
       <button class="secondary" id="export">Export CSV</button>
@@ -358,7 +616,9 @@ tbody tr:hover { background:#fafbfd; }
   </div>
 
   <div class="panel-body">
+
     <div class="controls no-print" style="margin-bottom:14px">
+
       <input id="search" class="search" placeholder="Search name or provider">
 
       <select id="ageFilter">
@@ -378,6 +638,7 @@ tbody tr:hover { background:#fafbfd; }
         <option>Needs Review</option>
         <option>Paid</option>
       </select>
+
     </div>
 
     <div class="table-wrap">
@@ -405,12 +666,13 @@ tbody tr:hover { background:#fafbfd; }
     <div id="empty" class="empty" style="display:none">
       No records match the selected filters.
     </div>
+
   </div>
 </section>
 
 <div class="footer">
-  <span>SocialEyes Optical BX · Internal receivables report</span>
-  <span>Snapshot updates only when new information is provided</span>
+  <span>SocialEyes Optical BX · Holiday Receivables Report</span>
+  <span>Wishing you a peaceful and beautiful winter season ❄</span>
 </div>
 
 </main>
@@ -418,7 +680,24 @@ tbody tr:hover { background:#fafbfd; }
 <script>
 
 // ========================================
-// UPDATED PATIENT RECORDS - GLASSES REPORT
+// SNOWFALL EFFECT
+// ========================================
+
+const snowContainer = document.getElementById("snow");
+
+for(let i=0;i<32;i++) {
+  const flake=document.createElement("span");
+  flake.className="snowflake";
+  flake.textContent=Math.random()>.5?"❄":"•";
+  flake.style.left=Math.random()*100+"%";
+  flake.style.animationDuration=(7+Math.random()*10)+"s";
+  flake.style.animationDelay=(-Math.random()*15)+"s";
+  flake.style.fontSize=(7+Math.random()*9)+"px";
+  snowContainer.appendChild(flake);
+}
+
+// ========================================
+// UPDATED PATIENT RECORDS
 // ========================================
 
 const INITIAL_DATA = [
@@ -475,7 +754,6 @@ const INITIAL_DATA = [
 {id:"51",name:"Brian Lagarenne",dob:"06/02/1989",serviceDate:"2026-05-13",provider:"Eye Med",type:"Photex",cost:150,received:0,lensesCost:null,balance:150,status:"Pending"},
 {id:"52",name:"Anthonella Valderrambertho",dob:"09/23/1025",serviceDate:"2026-12-09",provider:"Eye Med",type:"Distance Glasses, Poly",cost:125,received:0,lensesCost:null,balance:125,status:"Pending"},
 {id:"53",name:"Eduvies Sanchez",dob:"10/21/1960",serviceDate:"2026-12-07",provider:"Eye Med",type:"Bifocal",cost:500,received:0,lensesCost:null,balance:500,status:"Pending"},
-
 {id:"54",name:"Fabian Mejia",dob:"03/13/1945",serviceDate:"2026-06-04",provider:"Eye Med",type:"Flat Top",cost:150,received:0,lensesCost:null,balance:150,status:"Pending"},
 {id:"55",name:"Ann Matos",dob:"02/21/1960",serviceDate:"2026-06-08",provider:"Eye Med",type:"Poly",cost:300,received:0,lensesCost:null,balance:300,status:"Pending"},
 {id:"56",name:"Angel Mendez",dob:"08/16/1967",serviceDate:"2026-12-07",provider:"Eye Med",type:"Bifocal",cost:550,received:0,lensesCost:null,balance:550,status:"Pending"},
@@ -542,6 +820,7 @@ function makeCell(text,cls="") {
 // ========================================
 
 function render() {
+
   const unpaid=records.filter(r=>
     Number(r.balance)>0 && r.status!=="Paid"
   );
@@ -681,6 +960,7 @@ function render() {
 // ========================================
 
 document.getElementById("export").addEventListener("click",()=>{
+
   const headers=[
     "Patient Name",
     "DOB",
